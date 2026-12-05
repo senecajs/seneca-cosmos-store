@@ -27,18 +27,25 @@
 * The package ships `cosmos-store.js`, `CHANGES.md`, `README.md` and
   `LICENSE`; `files` named a `lib` folder and a doc file that do not
   exist.
-* Tests: lab 26 and code 9 are declared; the entity, env and provider
-  plugins are loaded by full name; seneca-doc, seneca-joi and
-  seneca-promisify are no longer used; `@seneca/store-test` 7 replaces
-  `seneca-store-test`. The account endpoint and key can come from
-  `SENECA_COSMOS_ENDPOINT` and `SENECA_COSMOS_KEY` as well as from
-  `test/local-env.js`, and the tests that need an account skip without
-  either. With `SENECA_COSMOS_KEY` set, `npm test` first creates the
-  test database and containers (`npm run test-create-db`), which no
-  longer prints the account key. Lab's `-L` lint is dropped: lab 26
-  lints with ESLint 9, which no longer reads `.eslintrc.js` and
-  `.eslintignore`. The tests ran against the Azure Cosmos DB Linux
+* Tests: the entity, env and provider plugins are loaded by full name;
+  seneca-doc, seneca-joi and seneca-promisify are no longer used;
+  `@seneca/store-test` 7 replaces `seneca-store-test`. The account
+  endpoint and key can come from `SENECA_COSMOS_ENDPOINT` and
+  `SENECA_COSMOS_KEY` as well as from `test/local-env.js`, and the
+  tests that need an account skip without either. With
+  `SENECA_COSMOS_KEY` set, `npm test` first creates the test database
+  and containers (`npm run test-create-db`), which no longer prints
+  the account key. The tests ran against the Azure Cosmos DB Linux
   emulator (vNext preview, HTTP), not against Azure.
+* Tests run on the Node.js test runner (`node --test`) with
+  `node:assert/strict`. `@hapi/lab` and `@hapi/code` are removed from
+  the development dependencies. The 76 tests are the same, and the
+  top-level tests still run before the groups, as under lab. `npm test`
+  still fails below 50% line coverage of `cosmos-store.js`, so without
+  an account, when only the validation test runs, it fails. The
+  `test-msgs` script, which ran lab on test files that do not exist, is
+  removed, and `coveralls` sends the lcov report of the Node.js test
+  runner. The repository has an `.nvmrc` that selects Node.js 24.
 
 ## Earlier versions
 
