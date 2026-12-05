@@ -27,4 +27,8 @@ npm test
 
 With `SENECA_COSMOS_KEY` set, `npm test` first creates the test database
 and containers (`npm run test-create-db`). Without a key or
-`test/local-env.js`, only the plugin validation test runs.
+`test/local-env.js`, only the plugin validation test runs, and `npm test`
+fails its 50% line coverage check.
+
+The tests run on the Node.js test runner (`node --test`) with
+`node:assert/strict`, and need Node.js 24 or later (`.nvmrc` selects 24).
