@@ -7,11 +7,10 @@
 # workflow is the recorded exception to DEC-17. Its check names are
 # "node 24.x" and "node 26.x".
 #
-# The vNext emulator serves plain HTTP on 8081. SENECA_COSMOS_KEY is the
-# emulator's well-known account key, which Microsoft publishes in the
-# emulator documentation; set it as the repository variable
-# SENECA_COSMOS_EMULATOR_KEY. The job fails without it, because the tests
-# that need an account would skip.
+# The vNext emulator serves plain HTTP on 8081 and does not check the account
+# key, but the client needs one that is valid base64. SENECA_COSMOS_KEY is
+# the repository variable SENECA_COSMOS_EMULATOR_KEY if it is set, or else a
+# dummy key of 64 zero bytes. Never write a real account key in this file.
 #
 # The emulator image is pinned to the build vnext-EN20261019. The later builds
 # EN20261117pre and EN20261123 answer a sort on two fields in opposite
@@ -51,7 +50,7 @@ jobs:
 
     env:
       SENECA_COSMOS_ENDPOINT: http://127.0.0.1:8081
-      SENECA_COSMOS_KEY: ${{ vars.SENECA_COSMOS_EMULATOR_KEY }}
+      SENECA_COSMOS_KEY: ${{ vars.SENECA_COSMOS_EMULATOR_KEY || 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==' }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -74,9 +73,6 @@ jobs:
 
       - name: Wait for the Cosmos DB emulator
         run: |
-          if [ -z "$SENECA_COSMOS_KEY" ]; then
-            echo "Set the repository variable SENECA_COSMOS_EMULATOR_KEY to the emulator key"; exit 1
-          fi
           for i in $(seq 1 90); do
             curl -s -o /dev/null -w '%{http_code}' "$SENECA_COSMOS_ENDPOINT/" | grep -q '^[1-4]' && exit 0
             sleep 2
